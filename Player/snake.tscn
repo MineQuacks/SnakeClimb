@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b0s2attdsg6q3"]
+
+[ext_resource type="Script" uid="uid://da7ep8uxrmpna" path="res://Player/Snake.cs" id="1_ie24v"]
+[ext_resource type="Texture2D" uid="uid://cj3cw7bxc5vee" path="res://icon.svg" id="1_y4se5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4j24a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_y4se5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ku4xe"]
+radius = 51.0
+height = 128.0
+
+[node name="Snake" type="CharacterBody2D" unique_id=262214106]
+script = ExtResource("1_ie24v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1957766760]
+sprite_frames = SubResource("SpriteFrames_4j24a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618761281]
+shape = SubResource("CapsuleShape2D_ku4xe")

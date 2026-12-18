@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dcdj25gy6rbw"]
+
+[ext_resource type="PackedScene" uid="uid://b0s2attdsg6q3" path="res://Player/snake.tscn" id="1_lc1oi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
+size = Vector2(1158.5, 171)
+
+[node name="test" type="Node2D" unique_id=963126042]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2065857011]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=346139876]
+position = Vector2(577, 715)
+shape = SubResource("RectangleShape2D_4j24a")
+
+[node name="Snake" parent="." unique_id=262214106 instance=ExtResource("1_lc1oi")]
+position = Vector2(586, 456)
