@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 
 public partial class Snake : CharacterBody2D
 {
+	public int Points = 0;
 	[Export] public float BaseJumpVelocity = -400.0f;
 	[Export] public float GrappleSpeed = 900.0f;
 	[Export] public float HookLength;
@@ -28,8 +29,7 @@ public partial class Snake : CharacterBody2D
 		_jumpVelocity = BaseJumpVelocity;
 		AddToGroup("Player");
 		HookLength = GetViewport().GetVisibleRect().Size.X+100;
-		Vector2 visibleSize = GetViewport().GetVisibleRect().Size;
-		GD.Print(visibleSize);
+		
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -110,6 +110,12 @@ public partial class Snake : CharacterBody2D
 	public void Die()
 	{
 		GD.Print("died!!!");
+		if(Points > DataSaveManager.Instance.Data.HighScore)
+		{
+			DataSaveManager.Instance.Data.HighScore = Points;
+			DataSaveManager.Instance.SaveGame();
+		}
+		GD.Print("High Score: " + DataSaveManager.Instance.Data.HighScore);
 		GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
 	}
 

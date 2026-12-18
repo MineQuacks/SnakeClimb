@@ -18,12 +18,14 @@ public partial class Platform : Node2D
 	{
 		if (body.IsInGroup("Player"))
 		{
-			GD.Print("Player");
+			
 			if(_deathZone == false)
 			{
 				SlideCameraUp();
 				SpawnNextPlatform();
 				_deathZone=true;
+				(body as Snake).Points++;
+				GD.Print("Points: " + (body as Snake).Points);
 			}
 			else
 			{
