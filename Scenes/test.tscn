@@ -14,10 +14,12 @@ size = Vector2(226.625, 171)
 position = Vector2(577, 715)
 shape = SubResource("RectangleShape2D_4j24a")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1072961039]
-
 [node name="Snake" parent="." unique_id=262214106 instance=ExtResource("1_lc1oi")]
-position = Vector2(586, 456)
+position = Vector2(579, 591)
 
-[node name="Platform" parent="." unique_id=2080403007 instance=ExtResource("2_8od7v")]
-position = Vector2(965, 426)
+[node name="Platform" parent="." unique_id=2080403007 node_paths=PackedStringArray("LevelCamera") instance=ExtResource("2_8od7v")]
+position = Vector2(952, 500)
+LevelCamera = NodePath("../Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=950152386]
+position = Vector2(578, 328)

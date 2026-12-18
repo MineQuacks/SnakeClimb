@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Text.RegularExpressions;
 
 public partial class Snake : CharacterBody2D
 {
@@ -19,6 +20,8 @@ public partial class Snake : CharacterBody2D
 		_raycast.TargetPosition = new Vector2(HookLength, 0);
 		_rope.Visible = false;
 		_raycast.CollideWithAreas = true;
+		_jumpVelocity = BaseJumpVelocity;
+		AddToGroup("Player");
 	}
 
 	public override void _PhysicsProcess(double delta)
