@@ -26,3 +26,7 @@ sprite_frames = SubResource("SpriteFrames_4j24a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618761281]
 shape = SubResource("CapsuleShape2D_ku4xe")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=2097198126]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1973386951]
