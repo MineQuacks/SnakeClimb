@@ -6,7 +6,7 @@ public partial class Snake : CharacterBody2D
 {
 	[Export] public float BaseJumpVelocity = -400.0f;
 	[Export] public float GrappleSpeed = 900.0f;
-	[Export] public float HookLength = 400.0f;
+	[Export] public float HookLength;
 	private float _jumpVelocity = 0.0f;
 	private RayCast2D _raycast;
 	private Line2D _rope;
@@ -22,6 +22,9 @@ public partial class Snake : CharacterBody2D
 		_raycast.CollideWithAreas = true;
 		_jumpVelocity = BaseJumpVelocity;
 		AddToGroup("Player");
+		HookLength = GetViewport().GetVisibleRect().Size.X+100;
+		Vector2 visibleSize = GetViewport().GetVisibleRect().Size;
+		GD.Print(visibleSize);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -47,14 +50,10 @@ public partial class Snake : CharacterBody2D
 			_jumpVelocity = BaseJumpVelocity;
 		}
 
-		if (Input.IsActionJustPressed("grapple_right") && !IsOnFloor() && !_isGrappling)
+		if (!IsOnFloor() && !_isGrappling)
 		{
-			if (_raycast.IsColliding())
-			{
-				_grappleTarget = _raycast.GetCollisionPoint();
-				_isGrappling = true;
-				_rope.Visible = true;
-			}
+			if(Input.IsActionJustPressed("grapple_right"))TryGrapple(1.0f);
+			if(Input.IsActionJustPressed("grapple_left"))TryGrapple(-1.0f);	
 		}
 		if (_isGrappling)
 		{
@@ -75,5 +74,17 @@ public partial class Snake : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
+	}
+
+	private void TryGrapple(float dir)
+	{
+		_raycast.TargetPosition = new Vector2(HookLength * dir, 0);
+		_raycast.ForceRaycastUpdate();
+		if (_raycast.IsColliding())
+		{
+			_grappleTarget = _raycast.GetCollisionPoint();
+			_isGrappling = true;
+			_rope.Visible = true;
+		}
 	}
 }
