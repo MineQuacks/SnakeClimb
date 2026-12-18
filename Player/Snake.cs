@@ -17,6 +17,7 @@ public partial class Snake : CharacterBody2D
 	private Line2D _rope;
 	private bool _isGrappling = false;
 	private Vector2 _grappleTarget = Vector2.Zero;
+	private AnimatedSprite2D _animatedSprite;
 	
 
 	public override void _Ready()
@@ -29,13 +30,15 @@ public partial class Snake : CharacterBody2D
 		_jumpVelocity = BaseJumpVelocity;
 		AddToGroup("Player");
 		HookLength = GetViewport().GetVisibleRect().Size.X+100;
-		
+		_animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 
 		CheckIfOffScreen();
+
+		UpdateAnimations();
 
 		if (_grappleTimer <= 0)
 		{
@@ -82,6 +85,7 @@ public partial class Snake : CharacterBody2D
 
 			if (GlobalPosition.DistanceTo(_grappleTarget) < 24.0f || IsOnWall())
 			{
+				_animatedSprite.RotationDegrees = 0;
 				_isGrappling = false;
 				_rope.Visible = false;
 				Velocity = Vector2.Zero;
@@ -101,6 +105,7 @@ public partial class Snake : CharacterBody2D
 		_grappleTimer = GrappleMaxTimer;
 		if (_raycast.IsColliding())
 		{
+			_animatedSprite.RotationDegrees = dir * 90.0f;
 			_grappleTarget = _raycast.GetCollisionPoint();
 			_isGrappling = true;
 			_rope.Visible = true;
@@ -141,5 +146,13 @@ public partial class Snake : CharacterBody2D
 		{
 			Die();
 		}
+	}
+	private void UpdateAnimations()
+	{
+
+		if(!IsOnFloor())_animatedSprite.Play("Jumping");
+		else if (Input.IsActionPressed("jump") && IsOnFloor()) _animatedSprite.Play("Charging");
+		else _animatedSprite.Play("Idle");
+
 	}
 }

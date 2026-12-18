@@ -1,17 +1,69 @@
 [gd_scene format=3 uid="uid://b0s2attdsg6q3"]
 
 [ext_resource type="Script" uid="uid://da7ep8uxrmpna" path="res://Player/Snake.cs" id="1_ie24v"]
-[ext_resource type="Texture2D" uid="uid://cj3cw7bxc5vee" path="res://icon.svg" id="1_y4se5"]
+[ext_resource type="Texture2D" uid="uid://cue33jbn0iyw7" path="res://Sprites/snake.png" id="2_ie24v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vmg3"]
+atlas = ExtResource("2_ie24v")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7208"]
+atlas = ExtResource("2_ie24v")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4fl6"]
+atlas = ExtResource("2_ie24v")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7hxn"]
+atlas = ExtResource("2_ie24v")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s3a7q"]
+load_path = "res://.godot/imported/snake.png-52dd951d7547991e157fc1f948663381.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie24v"]
+atlas = SubResource("CompressedTexture2D_s3a7q")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42m38"]
+atlas = SubResource("CompressedTexture2D_s3a7q")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4j24a"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_y4se5")
+"texture": SubResource("AtlasTexture_0vmg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7208")
 }],
 "loop": 1,
-"name": &"default",
-"speed": 5.0
+"name": &"Charging",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4fl6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7hxn")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 1.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ie24v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42m38")
+}],
+"loop": 1,
+"name": &"Jumping",
+"speed": 10.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ku4xe"]
@@ -24,8 +76,11 @@ collision_mask = 3
 script = ExtResource("1_ie24v")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1957766760]
-scale = Vector2(0.5, 0.5)
+position = Vector2(-1, -16)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_4j24a")
+animation = &"Charging"
+frame_progress = 0.51243234
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618761281]
 scale = Vector2(0.5, 0.5)
@@ -35,3 +90,4 @@ shape = SubResource("CapsuleShape2D_ku4xe")
 collision_mask = 2
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1973386951]
+default_color = Color(0.7647059, 0.2784314, 0.03137255, 1)
