@@ -1,4 +1,5 @@
 using Godot;
+using Microsoft.VisualBasic;
 using System;
 using System.Text.RegularExpressions;
 
@@ -7,11 +8,15 @@ public partial class Snake : CharacterBody2D
 	[Export] public float BaseJumpVelocity = -400.0f;
 	[Export] public float GrappleSpeed = 900.0f;
 	[Export] public float HookLength;
+	[Export] public float GrappleMaxTimer = 1.0f;
+	private float _grappleTimer = 0f;
+	private bool _canGrapple=true;
 	private float _jumpVelocity = 0.0f;
 	private RayCast2D _raycast;
 	private Line2D _rope;
 	private bool _isGrappling = false;
 	private Vector2 _grappleTarget = Vector2.Zero;
+	
 
 	public override void _Ready()
 	{
@@ -29,6 +34,18 @@ public partial class Snake : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+
+		CheckIfOffScreen();
+
+		if (_grappleTimer <= 0)
+		{
+			_canGrapple = true;
+		}
+		else
+		{
+			_grappleTimer -= (float)delta;
+		}
+
 		Vector2 velocity = Velocity;
 
 		// Add the gravity.
@@ -50,7 +67,7 @@ public partial class Snake : CharacterBody2D
 			_jumpVelocity = BaseJumpVelocity;
 		}
 
-		if (!IsOnFloor() && !_isGrappling)
+		if (_canGrapple && !IsOnFloor() && !_isGrappling)
 		{
 			if(Input.IsActionJustPressed("grapple_right"))TryGrapple(1.0f);
 			if(Input.IsActionJustPressed("grapple_left"))TryGrapple(-1.0f);	
@@ -80,11 +97,43 @@ public partial class Snake : CharacterBody2D
 	{
 		_raycast.TargetPosition = new Vector2(HookLength * dir, 0);
 		_raycast.ForceRaycastUpdate();
+		_canGrapple = false;
+		_grappleTimer = GrappleMaxTimer;
 		if (_raycast.IsColliding())
 		{
 			_grappleTarget = _raycast.GetCollisionPoint();
 			_isGrappling = true;
 			_rope.Visible = true;
+		}
+	}
+
+	public void Die()
+	{
+		GD.Print("died!!!");
+		GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
+	}
+
+	private void CheckIfOffScreen()
+	{
+		Camera2D camera = GetViewport().GetCamera2D();
+		if(camera==null)return;
+		Vector2 halfSize = (GetViewport().GetVisibleRect().Size / camera.Zoom) / 2.0f;
+		Vector2 center = camera.GetScreenCenterPosition();
+
+		float bottomEdge = center.Y + halfSize.Y;
+		float topEdge = center.Y - halfSize.Y;
+		float leftEdge = center.X - halfSize.X;
+		float rightEdge = center.X + halfSize.X;
+
+		//buffer
+		float margin = 50.0f;
+
+		if (GlobalPosition.Y > bottomEdge + margin ||
+			GlobalPosition.X < leftEdge - margin ||
+			GlobalPosition.X > rightEdge + margin ||
+			GlobalPosition.Y < topEdge - margin)
+		{
+			Die();
 		}
 	}
 }

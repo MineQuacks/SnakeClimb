@@ -7,6 +7,7 @@ public partial class Platform : Node2D
 {
 	[Export] public Camera2D LevelCamera;
 	private Area2D winArea;
+	private bool _deathZone =false;
 
 
 	// FOR PLATFORM SPAWNING
@@ -18,9 +19,18 @@ public partial class Platform : Node2D
 		if (body.IsInGroup("Player"))
 		{
 			GD.Print("Player");
-			winArea.SetDeferred("monitoring", false);
-			SlideCameraUp();
-			SpawnNextPlatform();
+			if(_deathZone == false)
+			{
+				SlideCameraUp();
+				SpawnNextPlatform();
+				_deathZone=true;
+			}
+			else
+			{
+				(body as Snake).Die();
+			}
+			//winArea.SetDeferred("monitoring", false);
+			
 		}
 	}
 	public override void _Ready()
