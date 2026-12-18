@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://5ao2hpukh2l6"]
+
+[ext_resource type="Texture2D" uid="uid://cj3cw7bxc5vee" path="res://icon.svg" id="1_ck3hd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
+size = Vector2(125, 128)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ku4xe"]
+radius = 22.0
+height = 86.0
+
+[node name="Platform" type="Node2D" unique_id=2080403007]
+
+[node name="Block" type="StaticBody2D" parent="." unique_id=824040401]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Block" unique_id=1490446615]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_4j24a")
+
+[node name="Sprite2D" type="Sprite2D" parent="Block" unique_id=133643072]
+texture = ExtResource("1_ck3hd")
+
+[node name="Bullseye" type="Area2D" parent="." unique_id=1705735006]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Bullseye" unique_id=224406405]
+position = Vector2(0, -199)
+shape = SubResource("CapsuleShape2D_ku4xe")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Bullseye" unique_id=1736684477]
+position = Vector2(-3.8146973e-06, -199)
+scale = Vector2(0.28125, 0.56250006)
+texture = ExtResource("1_ck3hd")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dcdj25gy6rbw"]
 
-[ext_resource type="Texture2D" uid="uid://cj3cw7bxc5vee" path="res://icon.svg" id="1_8od7v"]
 [ext_resource type="PackedScene" uid="uid://b0s2attdsg6q3" path="res://Player/snake.tscn" id="1_lc1oi"]
+[ext_resource type="PackedScene" uid="uid://5ao2hpukh2l6" path="res://Objects/Platform/platform.tscn" id="2_8od7v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
 size = Vector2(226.625, 171)
@@ -16,14 +16,8 @@ shape = SubResource("RectangleShape2D_4j24a")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1072961039]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2031649954]
-position = Vector2(958, 363)
-shape = SubResource("RectangleShape2D_4j24a")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1979787360]
-position = Vector2(963.5, 365)
-scale = Vector2(1.9140625, 1.375)
-texture = ExtResource("1_8od7v")
-
 [node name="Snake" parent="." unique_id=262214106 instance=ExtResource("1_lc1oi")]
 position = Vector2(586, 456)
+
+[node name="Platform" parent="." unique_id=2080403007 instance=ExtResource("2_8od7v")]
+position = Vector2(965, 426)

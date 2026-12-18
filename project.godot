@@ -45,6 +45,12 @@ grapple_left={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Blocks"
+2d_physics/layer_2="bullseye"
+2d_physics/layer_3="Player"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

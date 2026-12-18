@@ -18,6 +18,7 @@ public partial class Snake : CharacterBody2D
 		_rope = GetNode<Line2D>("Line2D");
 		_raycast.TargetPosition = new Vector2(HookLength, 0);
 		_rope.Visible = false;
+		_raycast.CollideWithAreas = true;
 	}
 
 	public override void _PhysicsProcess(double delta)
