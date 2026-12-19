@@ -138,7 +138,11 @@ public partial class Snake : CharacterBody2D
 			DataSaveManager.Instance.SaveGame();
 		}
 		GD.Print("High Score: " + DataSaveManager.Instance.Data.HighScore);
-		GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
+		DeathScreen deathScreen = GetParent<Node>().GetNode<DeathScreen>("DeathScreen");
+		deathScreen.SetFinalScore(Points, DataSaveManager.Instance.Data.HighScore);
+		deathScreen.Visible=true;
+		GetNode<Label>("%PointsLabel").Visible = false;
+		GetTree().SetDeferred(SceneTree.PropertyName.Paused, true);
 	}
 
 	private void CheckIfOffScreen()

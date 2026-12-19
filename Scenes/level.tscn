@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dcdj25gy6rbw"]
 
+[ext_resource type="PackedScene" uid="uid://l64in40jlwif" path="res://GUI/death_screen.tscn" id="1_0f350"]
 [ext_resource type="Texture2D" uid="uid://dxe18solw5tg4" path="res://Sprites/Montain.png" id="1_81xng"]
 [ext_resource type="FontFile" uid="uid://cn2tfqi8u0mup" path="res://Data/ByteBounce.ttf" id="1_wqkje"]
 [ext_resource type="Texture2D" uid="uid://bhakaeo4vfqgo" path="res://Sprites/platform.png" id="2_81xng"]
@@ -14,6 +15,8 @@ font_size = 100
 size = Vector2(1298, 171)
 
 [node name="Level" type="Node2D" unique_id=963126042]
+
+[node name="DeathScreen" parent="." unique_id=1378162352 instance=ExtResource("1_0f350")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2121488756]
 

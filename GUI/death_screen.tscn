@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://l64in40jlwif"]
+
+[ext_resource type="Script" uid="uid://dp0e4r4cwjx58" path="res://GUI/DeathScreen.cs" id="1_170mx"]
+[ext_resource type="FontFile" uid="uid://cn2tfqi8u0mup" path="res://Data/ByteBounce.ttf" id="1_gympp"]
+
+[node name="DeathScreen" type="CanvasLayer" unique_id=1378162352]
+process_mode = 3
+script = ExtResource("1_170mx")
+
+[node name="Control" type="Control" parent="." unique_id=362976249]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=1475294451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=944271508]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=1429430990]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_gympp")
+theme_override_font_sizes/font_size = 100
+text = "YOU DIED"
+
+[node name="FinalScore" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=1377759715]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_gympp")
+theme_override_font_sizes/font_size = 100
+text = "FINAL SCORE"
+
+[node name="BestScore" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=27147882]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_gympp")
+theme_override_font_sizes/font_size = 100
+text = "BEST SCORE"
+
+[node name="RetryButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=958967740]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_gympp")
+theme_override_font_sizes/font_size = 100
+text = "TRY AGAIN"
