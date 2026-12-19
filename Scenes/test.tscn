@@ -2,12 +2,24 @@
 
 [ext_resource type="Texture2D" uid="uid://cj3cw7bxc5vee" path="res://icon.svg" id="1_8od7v"]
 [ext_resource type="PackedScene" uid="uid://b0s2attdsg6q3" path="res://Player/snake.tscn" id="1_lc1oi"]
+[ext_resource type="Texture2D" uid="uid://dxe18solw5tg4" path="res://Sprites/Montain.png" id="1_ys1qc"]
 [ext_resource type="PackedScene" uid="uid://5ao2hpukh2l6" path="res://Objects/Platform/platform.tscn" id="2_8od7v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
 size = Vector2(226.625, 171)
 
-[node name="test" type="Node2D" unique_id=963126042]
+[node name="Level" type="Node2D" unique_id=963126042]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1333292432]
+z_index = -10
+scroll_offset = Vector2(500, 500)
+repeat_size = Vector2(500, 500)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=99994029]
+position = Vector2(333.00003, 205)
+scale = Vector2(0.9765624, 0.97656256)
+texture = ExtResource("1_ys1qc")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2065857011]
 
