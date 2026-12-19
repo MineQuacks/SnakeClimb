@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://da7ep8uxrmpna" path="res://Player/Snake.cs" id="1_ie24v"]
 [ext_resource type="Texture2D" uid="uid://cue33jbn0iyw7" path="res://Sprites/snake.png" id="2_ie24v"]
+[ext_resource type="AudioStream" uid="uid://cqe5mg6e6o1hv" path="res://Audio/boing.mp3" id="3_0vmg3"]
+[ext_resource type="AudioStream" uid="uid://w5q0wrscjr2" path="res://Audio/grapple.mp3" id="3_42m38"]
+[ext_resource type="AudioStream" uid="uid://cfsqbw0bs6kwq" path="res://Audio/charging.mp3" id="3_l7208"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0vmg3"]
 atlas = ExtResource("2_ie24v")
@@ -91,3 +94,18 @@ collision_mask = 2
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1973386951]
 default_color = Color(0.7647059, 0.2784314, 0.03137255, 1)
+
+[node name="Audio" type="Node" parent="." unique_id=493164197]
+
+[node name="Grapple" type="AudioStreamPlayer" parent="Audio" unique_id=134950694]
+stream = ExtResource("3_42m38")
+volume_db = -26.682
+
+[node name="Charge" type="AudioStreamPlayer" parent="Audio" unique_id=993302552]
+stream = ExtResource("3_l7208")
+volume_db = -42.191
+parameters/looping = true
+
+[node name="Jump" type="AudioStreamPlayer" parent="Audio" unique_id=1294626099]
+stream = ExtResource("3_0vmg3")
+volume_db = -11.794

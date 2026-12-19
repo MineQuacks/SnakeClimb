@@ -18,7 +18,16 @@ public partial class Snake : CharacterBody2D
 	private bool _isGrappling = false;
 	private Vector2 _grappleTarget = Vector2.Zero;
 	private AnimatedSprite2D _animatedSprite;
-	
+	private Node _audio;
+	public enum PlayerState
+	{
+		Idle,
+		InAir,
+		Charging,
+		Jump,
+		Grapple
+	}
+	private PlayerState _state;
 
 	public override void _Ready()
 	{
@@ -31,14 +40,17 @@ public partial class Snake : CharacterBody2D
 		AddToGroup("Player");
 		HookLength = GetViewport().GetVisibleRect().Size.X+100;
 		_animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+		_state = PlayerState.Idle;
+		_audio = GetNode<Node>("Audio");
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-
+		//GD.Print(_state);
 		CheckIfOffScreen();
-
 		UpdateAnimations();
+		ManageSounds();
+		_state = PlayerState.Idle;
 
 		if (_grappleTimer <= 0)
 		{
@@ -55,6 +67,7 @@ public partial class Snake : CharacterBody2D
 		if (!IsOnFloor())
 		{
 			velocity += GetGravity() * (float)delta;
+			_state = PlayerState.InAir;
 		}
 
 		
@@ -63,11 +76,13 @@ public partial class Snake : CharacterBody2D
 		if (Input.IsActionPressed("jump") && IsOnFloor())
 		{
 			_jumpVelocity -= 5;
+			_state = PlayerState.Charging;
 		}
 		if(Input.IsActionJustReleased("jump") && IsOnFloor())
 		{
 			velocity.Y = _jumpVelocity;
 			_jumpVelocity = BaseJumpVelocity;
+			_state = PlayerState.Jump;
 		}
 
 		if (_canGrapple && !IsOnFloor() && !_isGrappling)
@@ -109,6 +124,7 @@ public partial class Snake : CharacterBody2D
 			_grappleTarget = _raycast.GetCollisionPoint();
 			_isGrappling = true;
 			_rope.Visible = true;
+			_state=PlayerState.Grapple;
 		}
 	}
 
@@ -154,5 +170,27 @@ public partial class Snake : CharacterBody2D
 		else if (Input.IsActionPressed("jump") && IsOnFloor()) _animatedSprite.Play("Charging");
 		else _animatedSprite.Play("Idle");
 
+	}
+
+	
+	private void ManageSounds()
+	{
+		AudioStreamPlayer player;
+		switch (_state)
+		{
+			case PlayerState.Charging: 
+				player = _audio.GetNode<AudioStreamPlayer>("Charge");
+				if(!player.Playing)player.Play();
+				break;
+			case PlayerState.Jump:
+				_audio.GetNode<AudioStreamPlayer>("Charge").Stop();
+				_audio.GetNode<AudioStreamPlayer>("Jump").Play(0.2f);
+				break;
+			case PlayerState.Grapple:
+			 	_audio.GetNode<AudioStreamPlayer>("Grapple").Play();
+				break;
+			default: break;
+		}
+	
 	}
 }

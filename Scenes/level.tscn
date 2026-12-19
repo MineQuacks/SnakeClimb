@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dcdj25gy6rbw"]
 
-[ext_resource type="Texture2D" uid="uid://cj3cw7bxc5vee" path="res://icon.svg" id="1_8od7v"]
-[ext_resource type="PackedScene" uid="uid://b0s2attdsg6q3" path="res://Player/snake.tscn" id="1_lc1oi"]
-[ext_resource type="Texture2D" uid="uid://dxe18solw5tg4" path="res://Sprites/Montain.png" id="1_ys1qc"]
-[ext_resource type="PackedScene" uid="uid://5ao2hpukh2l6" path="res://Objects/Platform/platform.tscn" id="2_8od7v"]
+[ext_resource type="Texture2D" uid="uid://dxe18solw5tg4" path="res://Sprites/Montain.png" id="1_81xng"]
+[ext_resource type="Texture2D" uid="uid://bhakaeo4vfqgo" path="res://Sprites/platform.png" id="2_81xng"]
+[ext_resource type="PackedScene" uid="uid://b0s2attdsg6q3" path="res://Player/snake.tscn" id="3_0f350"]
+[ext_resource type="PackedScene" uid="uid://5ao2hpukh2l6" path="res://Objects/Platform/platform.tscn" id="4_8c0lf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
-size = Vector2(226.625, 171)
+size = Vector2(1298, 171)
 
 [node name="Level" type="Node2D" unique_id=963126042]
 
@@ -19,24 +19,24 @@ repeat_times = 3
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=99994029]
 position = Vector2(333.00003, 205)
 scale = Vector2(0.9765624, 0.97656256)
-texture = ExtResource("1_ys1qc")
+texture = ExtResource("1_81xng")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2065857011]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=346139876]
-position = Vector2(577, 715)
+position = Vector2(558, 729)
 shape = SubResource("RectangleShape2D_4j24a")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=2012271793]
-position = Vector2(577.5, 713.5)
-scale = Vector2(1.7734375, 1.3515625)
-texture = ExtResource("1_8od7v")
+position = Vector2(551, 639.00006)
+scale = Vector2(29.514006, 8.290788)
+texture = ExtResource("2_81xng")
 
-[node name="Snake" parent="." unique_id=262214106 instance=ExtResource("1_lc1oi")]
+[node name="Snake" parent="." unique_id=262214106 instance=ExtResource("3_0f350")]
 z_index = 1
 position = Vector2(579, 591)
 
-[node name="Platform" parent="." unique_id=2080403007 node_paths=PackedStringArray("LevelCamera") instance=ExtResource("2_8od7v")]
+[node name="Platform" parent="." unique_id=2080403007 node_paths=PackedStringArray("LevelCamera") instance=ExtResource("4_8c0lf")]
 position = Vector2(267, 484)
 LevelCamera = NodePath("../Camera2D")
 
