@@ -50,6 +50,7 @@ public partial class Snake : CharacterBody2D
 		CheckIfOffScreen();
 		UpdateAnimations();
 		ManageSounds();
+		UpdatePoints();
 		_state = PlayerState.Idle;
 
 		if (_grappleTimer <= 0)
@@ -192,5 +193,10 @@ public partial class Snake : CharacterBody2D
 			default: break;
 		}
 	
+	}
+	private void UpdatePoints()
+	{
+		Label label = GetNode<Label>("%PointsLabel");
+		label.Text = Points.ToString();
 	}
 }

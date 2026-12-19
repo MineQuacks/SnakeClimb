@@ -1,14 +1,48 @@
 [gd_scene format=3 uid="uid://dcdj25gy6rbw"]
 
 [ext_resource type="Texture2D" uid="uid://dxe18solw5tg4" path="res://Sprites/Montain.png" id="1_81xng"]
+[ext_resource type="FontFile" uid="uid://cn2tfqi8u0mup" path="res://Data/ByteBounce.ttf" id="1_wqkje"]
 [ext_resource type="Texture2D" uid="uid://bhakaeo4vfqgo" path="res://Sprites/platform.png" id="2_81xng"]
 [ext_resource type="PackedScene" uid="uid://b0s2attdsg6q3" path="res://Player/snake.tscn" id="3_0f350"]
 [ext_resource type="PackedScene" uid="uid://5ao2hpukh2l6" path="res://Objects/Platform/platform.tscn" id="4_8c0lf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_81xng"]
+font = ExtResource("1_wqkje")
+font_size = 100
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
 size = Vector2(1298, 171)
 
 [node name="Level" type="Node2D" unique_id=963126042]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2121488756]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1829548657]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_right = 576.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=676984331]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 17
+
+[node name="PointsLabel" type="Label" parent="CanvasLayer/Control/MarginContainer" unique_id=1978234935]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_81xng")
+metadata/_edit_use_anchors_ = true
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1333292432]
 z_index = -10
