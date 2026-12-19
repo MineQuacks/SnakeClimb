@@ -12,7 +12,7 @@ radius = 6.0
 height = 74.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ku4xe"]
-size = Vector2(209, 42)
+size = Vector2(209, 23)
 
 [node name="Platform" type="Node2D" unique_id=2080403007]
 script = ExtResource("1_jo8n5")
@@ -46,7 +46,7 @@ texture = ExtResource("3_7kcil")
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WinArea" unique_id=887074016]
-position = Vector2(2, -43)
+position = Vector2(1, -21)
 shape = SubResource("RectangleShape2D_ku4xe")
 
 [connection signal="body_entered" from="WinArea" to="WinArea" method="_on_body_entered"]

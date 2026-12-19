@@ -28,6 +28,7 @@ public partial class Snake : CharacterBody2D
 		Jump,
 		Grapple,
 		FailedGrapple,
+		Dead
 	}
 	private PlayerState _state;
 
@@ -51,6 +52,7 @@ public partial class Snake : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if(_state == PlayerState.Dead)return;
 		//GD.Print(_state);
 		CheckIfOffScreen();
 		UpdateAnimations();
@@ -164,6 +166,9 @@ public partial class Snake : CharacterBody2D
 			DataSaveManager.Instance.Data.HighScore = Points;
 			DataSaveManager.Instance.SaveGame();
 		}
+		_state = PlayerState.Dead;
+		Position += new Vector2(0,40);
+		_animatedSprite.Play("Death");
 		GD.Print("High Score: " + DataSaveManager.Instance.Data.HighScore);
 		DeathScreen deathScreen = GetParent<Node>().GetNode<DeathScreen>("DeathScreen");
 		deathScreen.SetFinalScore(Points, DataSaveManager.Instance.Data.HighScore);
@@ -186,7 +191,7 @@ public partial class Snake : CharacterBody2D
 		float rightEdge = center.X + halfSize.X;
 
 		//buffer
-		float margin = 50.0f;
+		float margin = 60.0f;
 
 		if (GlobalPosition.Y > bottomEdge + margin ||
 			GlobalPosition.X < leftEdge - margin ||

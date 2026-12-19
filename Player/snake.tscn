@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0s2attdsg6q3"]
 
 [ext_resource type="Script" uid="uid://da7ep8uxrmpna" path="res://Player/Snake.cs" id="1_ie24v"]
-[ext_resource type="Texture2D" uid="uid://cue33jbn0iyw7" path="res://Sprites/snake.png" id="2_ie24v"]
+[ext_resource type="Texture2D" uid="uid://bj6podouwxxis" path="res://Sprites/snake.png" id="2_ie24v"]
 [ext_resource type="AudioStream" uid="uid://cqe5mg6e6o1hv" path="res://Audio/boing.mp3" id="3_0vmg3"]
 [ext_resource type="AudioStream" uid="uid://w5q0wrscjr2" path="res://Audio/grapple.mp3" id="3_42m38"]
 [ext_resource type="AudioStream" uid="uid://cfsqbw0bs6kwq" path="res://Audio/charging.mp3" id="3_l7208"]
@@ -18,6 +18,10 @@ region = Rect2(128, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_l7208"]
 atlas = ExtResource("2_ie24v")
 region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3a7q"]
+atlas = ExtResource("2_ie24v")
+region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h4fl6"]
 atlas = ExtResource("2_ie24v")
@@ -50,6 +54,14 @@ animations = [{
 "loop": 1,
 "name": &"Charging",
 "speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3a7q")
+}],
+"loop": 0,
+"name": &"Death",
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -102,8 +114,7 @@ end_cap_mode = 2
 position = Vector2(-1, -16)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_4j24a")
-animation = &"Charging"
-frame_progress = 0.51243234
+animation = &"Death"
 
 [node name="Audio" type="Node" parent="." unique_id=493164197]
 
