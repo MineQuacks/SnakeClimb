@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://cqe5mg6e6o1hv" path="res://Audio/boing.mp3" id="3_0vmg3"]
 [ext_resource type="AudioStream" uid="uid://w5q0wrscjr2" path="res://Audio/grapple.mp3" id="3_42m38"]
 [ext_resource type="AudioStream" uid="uid://cfsqbw0bs6kwq" path="res://Audio/charging.mp3" id="3_l7208"]
+[ext_resource type="AudioStream" uid="uid://bqlyl27oxmwv3" path="res://Audio/failedGrapple.mp3" id="4_h4fl6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0vmg3"]
 atlas = ExtResource("2_ie24v")
@@ -99,6 +100,10 @@ default_color = Color(0.7647059, 0.2784314, 0.03137255, 1)
 
 [node name="Grapple" type="AudioStreamPlayer" parent="Audio" unique_id=134950694]
 stream = ExtResource("3_42m38")
+volume_db = -26.682
+
+[node name="FailedGrapple" type="AudioStreamPlayer" parent="Audio" unique_id=925966147]
+stream = ExtResource("4_h4fl6")
 volume_db = -26.682
 
 [node name="Charge" type="AudioStreamPlayer" parent="Audio" unique_id=993302552]

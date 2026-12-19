@@ -25,7 +25,8 @@ public partial class Snake : CharacterBody2D
 		InAir,
 		Charging,
 		Jump,
-		Grapple
+		Grapple,
+		FailedGrapple,
 	}
 	private PlayerState _state;
 
@@ -86,7 +87,7 @@ public partial class Snake : CharacterBody2D
 			_state = PlayerState.Jump;
 		}
 
-		if (_canGrapple && !IsOnFloor() && !_isGrappling)
+		if (!IsOnFloor() && !_isGrappling)
 		{
 			if(Input.IsActionJustPressed("grapple_right"))TryGrapple(1.0f);
 			if(Input.IsActionJustPressed("grapple_left"))TryGrapple(-1.0f);	
@@ -115,6 +116,11 @@ public partial class Snake : CharacterBody2D
 
 	private void TryGrapple(float dir)
 	{
+		if (!_canGrapple)
+		{
+			_state = PlayerState.FailedGrapple;
+			return;
+		}
 		_raycast.TargetPosition = new Vector2(HookLength * dir, 0);
 		_raycast.ForceRaycastUpdate();
 		_canGrapple = false;
@@ -126,6 +132,10 @@ public partial class Snake : CharacterBody2D
 			_isGrappling = true;
 			_rope.Visible = true;
 			_state=PlayerState.Grapple;
+		}
+		else
+		{
+			_state = PlayerState.FailedGrapple;
 		}
 	}
 
@@ -193,6 +203,9 @@ public partial class Snake : CharacterBody2D
 				break;
 			case PlayerState.Grapple:
 			 	_audio.GetNode<AudioStreamPlayer>("Grapple").Play();
+				break;
+			case PlayerState.FailedGrapple:
+			 	_audio.GetNode<AudioStreamPlayer>("FailedGrapple").Play();
 				break;
 			default: break;
 		}
