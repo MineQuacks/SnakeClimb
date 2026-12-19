@@ -19,10 +19,9 @@ color = Color(0.30980393, 0.30980393, 0.30980393, 0.4627451)
 z_index = -10
 scroll_offset = Vector2(500, 500)
 repeat_size = Vector2(500, 500)
-repeat_times = 3
+repeat_times = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=2091511073]
-position = Vector2(333.00003, 205)
 scale = Vector2(0.9765624, 0.97656256)
 texture = ExtResource("1_28flt")
 

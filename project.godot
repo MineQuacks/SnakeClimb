@@ -10,15 +10,15 @@ config_version=5
 
 [application]
 
-config/name="SnakeClimb"
+config/name="Snake&Octopus"
 run/main_scene="uid://cl3bli34v8ccd"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://b4q6tutpkw6x1"
+config/windows_native_icon="res://Sprites/icon.ico"
 
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [dotnet]
 
