@@ -46,6 +46,7 @@ public partial class Snake : CharacterBody2D
 		_animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		_state = PlayerState.Idle;
 		_audio = GetNode<Node>("Audio");
+		GetParent().GetNode<AudioStreamPlayer>("BackgroundMusic").Play();
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -65,6 +66,12 @@ public partial class Snake : CharacterBody2D
 		{
 			_grappleTimer -= (float)delta;
 		}
+		if(_canGrapple == false){
+			_animatedSprite.SelfModulate = new Color(1f, 0.45f, 0.45f);
+		}else{
+			_animatedSprite.SelfModulate = Colors.White;
+		}
+
 
 		Vector2 velocity = Velocity;
 
@@ -140,6 +147,8 @@ public partial class Snake : CharacterBody2D
 			_rope.Visible = true;
 			_ropeOutline.Visible=true;
 			_state=PlayerState.Grapple;
+			_canGrapple=true;
+			_grappleTimer = 0f;
 		}
 		else
 		{

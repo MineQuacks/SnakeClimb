@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bhakaeo4vfqgo" path="res://Sprites/platform.png" id="2_81xng"]
 [ext_resource type="PackedScene" uid="uid://b0s2attdsg6q3" path="res://Player/snake.tscn" id="3_0f350"]
 [ext_resource type="PackedScene" uid="uid://5ao2hpukh2l6" path="res://Objects/Platform/platform.tscn" id="4_8c0lf"]
+[ext_resource type="AudioStream" uid="uid://batbb6gahaf1j" path="res://Audio/background.ogg" id="7_8c0lf"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_81xng"]
 font = ExtResource("1_wqkje")
@@ -80,3 +81,9 @@ LevelCamera = NodePath("../Camera2D")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=950152386]
 position = Vector2(578, 325)
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1688297823]
+stream = ExtResource("7_8c0lf")
+volume_db = -29.935
+autoplay = true
+parameters/looping = true

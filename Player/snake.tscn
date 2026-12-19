@@ -122,4 +122,4 @@ parameters/looping = true
 
 [node name="Jump" type="AudioStreamPlayer" parent="Audio" unique_id=1294626099]
 stream = ExtResource("3_0vmg3")
-volume_db = -11.794
+volume_db = -17.574
