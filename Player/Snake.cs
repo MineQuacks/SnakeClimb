@@ -159,6 +159,7 @@ public partial class Snake : CharacterBody2D
 		DeathScreen deathScreen = GetParent<Node>().GetNode<DeathScreen>("DeathScreen");
 		deathScreen.SetFinalScore(Points, DataSaveManager.Instance.Data.HighScore);
 		deathScreen.Visible=true;
+		deathScreen.PlaySound();
 		GetNode<Label>("%PointsLabel").Visible = false;
 		GetTree().SetDeferred(SceneTree.PropertyName.Paused, true);
 	}

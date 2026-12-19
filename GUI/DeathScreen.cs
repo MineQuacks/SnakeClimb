@@ -27,4 +27,9 @@ public partial class DeathScreen : CanvasLayer
 		GetNode<Label>("%FinalScore").Text = "SCORE: " + score.ToString();
 		GetNode<Label>("%BestScore").Text = "BEST SCORE: " + bestScore.ToString();
 	}
+	public void PlaySound()
+	{
+		GetNode<AudioStreamPlayer>("Splat").Play();
+		GetNode<AudioStreamPlayer>("Lose").Play();
+	}
 }

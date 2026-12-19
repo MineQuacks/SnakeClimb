@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dp0e4r4cwjx58" path="res://GUI/DeathScreen.cs" id="1_170mx"]
 [ext_resource type="FontFile" uid="uid://cn2tfqi8u0mup" path="res://Data/ByteBounce.ttf" id="1_gympp"]
+[ext_resource type="AudioStream" uid="uid://dbfkoitlu0j74" path="res://Audio/splat.mp3" id="3_vlf5p"]
+[ext_resource type="AudioStream" uid="uid://cg6g26bdlsan3" path="res://Audio/lose.mp3" id="4_oyct6"]
 
 [node name="DeathScreen" type="CanvasLayer" unique_id=1378162352]
 process_mode = 3
@@ -33,7 +35,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_gympp")
 theme_override_font_sizes/font_size = 100
-text = "YOU DIED"
+text = "YOU DIED! :("
 
 [node name="FinalScore" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=1377759715]
 unique_name_in_owner = true
@@ -58,3 +60,11 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_gympp")
 theme_override_font_sizes/font_size = 100
 text = "TRY AGAIN"
+
+[node name="Splat" type="AudioStreamPlayer" parent="." unique_id=1249603475]
+stream = ExtResource("3_vlf5p")
+volume_db = -18.246
+
+[node name="Lose" type="AudioStreamPlayer" parent="." unique_id=1902163867]
+stream = ExtResource("4_oyct6")
+volume_db = -29.193

@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cl3bli34v8ccd"]
+
+[ext_resource type="Script" uid="uid://bvyg5mhd0eiq0" path="res://Scenes/MainMenu.cs" id="1_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://dxe18solw5tg4" path="res://Sprites/Montain.png" id="1_28flt"]
+[ext_resource type="FontFile" uid="uid://cn2tfqi8u0mup" path="res://Data/ByteBounce.ttf" id="2_48xlc"]
+
+[node name="MainMenu" type="Node2D" unique_id=918373088]
+script = ExtResource("1_1ehe0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1318833055]
+offset_left = -150.0
+offset_top = -39.0
+offset_right = -110.0
+offset_bottom = 1.0
+scale = Vector2(37.942932, 19.01338)
+color = Color(0.30980393, 0.30980393, 0.30980393, 0.4627451)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1873706240]
+z_index = -10
+scroll_offset = Vector2(500, 500)
+repeat_size = Vector2(500, 500)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=2091511073]
+position = Vector2(333.00003, 205)
+scale = Vector2(0.9765624, 0.97656256)
+texture = ExtResource("1_28flt")
+
+[node name="Control" type="Control" parent="." unique_id=2038899285]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -31.0
+offset_top = -11.0
+offset_right = -31.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayButton" type="Button" parent="Control" unique_id=1466703382]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 415.0
+offset_top = 570.0
+offset_right = 792.0
+offset_bottom = 647.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 100
+text = "PLAY"
+
+[node name="Label" type="Label" parent="Control" unique_id=1484104042]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 19.0
+offset_right = 900.0
+offset_bottom = 88.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 100
+text = "snake&octopus"
+
+[node name="Label2" type="Label" parent="Control" unique_id=2111389942]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 95.0
+offset_right = 1135.0
+offset_bottom = 168.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 50
+text = "   Your goal is to climb the mountain as much as you can!"
+
+[node name="Label3" type="Label" parent="Control" unique_id=428047607]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 146.0
+offset_right = 1049.0
+offset_bottom = 599.0
+size_flags_horizontal = 4
+theme_override_constants/line_spacing = -8
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 50
+text = "You are a snake and an octopus who team up:
+
+Hold Space Bar or W to charge the snake's jump
+and release to go flying!!!
+
+While in air press A (left) or D (right) to grapple
+the rings at the right time
+
+Note that if you miss the grapple it takes 1 
+second to recharge
+
+If you leave the screen or land back on the 
+platform after the jump you die :(
+
+                      Have fun!"
