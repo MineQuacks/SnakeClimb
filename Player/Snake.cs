@@ -15,6 +15,7 @@ public partial class Snake : CharacterBody2D
 	private float _jumpVelocity = 0.0f;
 	private RayCast2D _raycast;
 	private Line2D _rope;
+	private Line2D _ropeOutline;
 	private bool _isGrappling = false;
 	private Vector2 _grappleTarget = Vector2.Zero;
 	private AnimatedSprite2D _animatedSprite;
@@ -34,8 +35,10 @@ public partial class Snake : CharacterBody2D
 	{
 		_raycast = GetNode<RayCast2D>("RayCast2D");
 		_rope = GetNode<Line2D>("Line2D");
+		_ropeOutline = GetNode<Line2D>("Line2DOutline");
 		_raycast.TargetPosition = new Vector2(HookLength, 0);
 		_rope.Visible = false;
+		_ropeOutline.Visible = false;
 		_raycast.CollideWithAreas = true;
 		_jumpVelocity = BaseJumpVelocity;
 		AddToGroup("Player");
@@ -99,12 +102,15 @@ public partial class Snake : CharacterBody2D
 			MoveAndSlide();
 
 			_rope.Points = new Vector2[] { Vector2.Zero, ToLocal(_grappleTarget) };
+			_ropeOutline.Points = _rope.Points;
 
 			if (GlobalPosition.DistanceTo(_grappleTarget) < 24.0f || IsOnWall())
 			{
 				_animatedSprite.RotationDegrees = 0;
+				_animatedSprite.Scale = new Vector2(MathF.Abs(_animatedSprite.Scale.X),Mathf.Abs(_animatedSprite.Scale.Y));
 				_isGrappling = false;
 				_rope.Visible = false;
+				_ropeOutline.Visible = false;
 				Velocity = Vector2.Zero;
 			}
 			return;
@@ -127,10 +133,12 @@ public partial class Snake : CharacterBody2D
 		_grappleTimer = GrappleMaxTimer;
 		if (_raycast.IsColliding())
 		{
-			_animatedSprite.RotationDegrees = dir * 90.0f;
+			_animatedSprite.RotationDegrees = -90.0f;
+			_animatedSprite.Scale = new Vector2(_animatedSprite.Scale.X,_animatedSprite.Scale.Y*-dir);
 			_grappleTarget = _raycast.GetCollisionPoint();
 			_isGrappling = true;
 			_rope.Visible = true;
+			_ropeOutline.Visible=true;
 			_state=PlayerState.Grapple;
 		}
 		else

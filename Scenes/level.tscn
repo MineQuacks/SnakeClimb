@@ -17,6 +17,7 @@ size = Vector2(1298, 171)
 [node name="Level" type="Node2D" unique_id=963126042]
 
 [node name="DeathScreen" parent="." unique_id=1378162352 instance=ExtResource("1_0f350")]
+visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2121488756]
 

@@ -7,6 +7,10 @@
 [ext_resource type="AudioStream" uid="uid://cfsqbw0bs6kwq" path="res://Audio/charging.mp3" id="3_l7208"]
 [ext_resource type="AudioStream" uid="uid://bqlyl27oxmwv3" path="res://Audio/failedGrapple.mp3" id="4_h4fl6"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ku4xe"]
+radius = 51.0
+height = 128.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_0vmg3"]
 atlas = ExtResource("2_ie24v")
 region = Rect2(128, 0, 32, 32)
@@ -70,21 +74,10 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ku4xe"]
-radius = 51.0
-height = 128.0
-
 [node name="Snake" type="CharacterBody2D" unique_id=262214106]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_ie24v")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1957766760]
-position = Vector2(-1, -16)
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_4j24a")
-animation = &"Charging"
-frame_progress = 0.51243234
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618761281]
 scale = Vector2(0.5, 0.5)
@@ -93,8 +86,24 @@ shape = SubResource("CapsuleShape2D_ku4xe")
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=2097198126]
 collision_mask = 2
 
+[node name="Line2DOutline" type="Line2D" parent="." unique_id=573624958]
+position = Vector2(0, -36)
+width = 15.0
+default_color = Color(0, 0, 0, 1)
+end_cap_mode = 2
+
 [node name="Line2D" type="Line2D" parent="." unique_id=1973386951]
+position = Vector2(0, -36)
+width = 8.0
 default_color = Color(0.7647059, 0.2784314, 0.03137255, 1)
+end_cap_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1957766760]
+position = Vector2(-1, -16)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_4j24a")
+animation = &"Charging"
+frame_progress = 0.51243234
 
 [node name="Audio" type="Node" parent="." unique_id=493164197]
 
